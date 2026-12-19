@@ -41,6 +41,6 @@ df <- data.frame(data = as.Date(names(sc))[(fin + 1):n], scarto = sc[(fin + 1):n
 g <- ggplot(df, aes(data)) + geom_col(aes(y = scarto), fill = "grey70", width = 1) +
   geom_line(aes(y = var), colour = "#d6604d") + geom_point(data = df[df$ecc, ], aes(y = scarto), colour = "#d6604d", size = 1.2) +
   scale_y_continuous(labels = scales::percent) +
-  labs(x = NULL, y = "Scarto giornaliero dall'indice", title = "Backtest del VaR al 95% sullo scarto dall'indice",
-       subtitle = sprintf("Linea = VaR storico sulle 250 sedute precedenti; punti = superamenti (%d su %d, test di Kupiec p = %.2f)", x, T, p_kup)) + tema
+  labs(x = NULL, y = "Daily active return", title = "Backtest of the 95% VaR on the active return",
+       subtitle = sprintf("Line = historical VaR on the previous 250 days; dots = breaches (%d of %d, Kupiec test p = %.2f)", x, T, p_kup)) + tema
 salva(g, "backtest_var.png")

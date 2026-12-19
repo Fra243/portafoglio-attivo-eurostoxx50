@@ -51,13 +51,13 @@ an$anno <- as.integer(format(an$data, "%Y"))
 per_anno <- aggregate(cbind(r2_settore, r2_paese, r2_insieme) ~ anno, data = an, FUN = mean)
 write.csv(per_anno, "output/tabelle/anova_per_anno.csv", row.names = FALSE)
 
-lg <- rbind(data.frame(anno = per_anno$anno, r2 = per_anno$r2_settore, fattore = "Settore"),
-            data.frame(anno = per_anno$anno, r2 = per_anno$r2_paese, fattore = "Paese"))
+lg <- rbind(data.frame(anno = per_anno$anno, r2 = per_anno$r2_settore, fattore = "Sector"),
+            data.frame(anno = per_anno$anno, r2 = per_anno$r2_paese, fattore = "Country"))
 g <- ggplot(lg, aes(factor(anno), r2, fill = fattore)) + geom_col(position = "dodge") +
   scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
-  scale_fill_manual(values = c(Settore = "#2166ac", Paese = "#d6604d")) +
-  labs(x = NULL, y = "R² corretto medio", fill = NULL,
-       title = "Il settore spiega le differenze fra titoli circa quattro volte più del paese",
-       subtitle = sprintf("ANOVA su %d settimane, 2015-2026: settore %s, paese %s, insieme %s; il resto è la singola società",
+  scale_fill_manual(values = c(Sector = "#2166ac", Country = "#d6604d")) +
+  labs(x = NULL, y = "Mean adjusted R²", fill = NULL,
+       title = "Sector explains differences between stocks about four times more than country",
+       subtitle = sprintf("ANOVA over %d weeks, 2015-2026: sector %s, country %s, together %s; the rest is not explained by either",
                           nrow(an), pct(mean(an$r2_settore), 0), pct(mean(an$r2_paese), 0), pct(mean(an$r2_insieme), 0))) + tema
 salva(g, "anova_settore_paese.png")

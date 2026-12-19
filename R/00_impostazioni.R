@@ -1,4 +1,5 @@
 # Parametri del modello (foglio Ipotesi dell'Excel) e funzioni comuni.
+invisible(Sys.setlocale("LC_TIME", "C"))   # date in inglese nei grafici
 # Ogni script li carica con source("R/00_impostazioni.R"); va eseguito dalla radice del repository.
 suppressPackageStartupMessages({
   library(ggplot2)

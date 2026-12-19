@@ -72,25 +72,25 @@ write.csv(data.frame(misura = c("rendimento_portafoglio", "rendimento_indice", "
           "output/tabelle/novembre_sintesi.csv", row.names = FALSE)
 
 # Grafici
-gg <- rbind(data.frame(seduta = d$date_nov, valore = 100 * (vp - 1), serie = "Portafoglio"),
-            data.frame(seduta = d$date_nov, valore = 100 * (vi - 1), serie = "EURO STOXX 50 ricostruito"))
+gg <- rbind(data.frame(seduta = d$date_nov, valore = 100 * (vp - 1), serie = "Portfolio"),
+            data.frame(seduta = d$date_nov, valore = 100 * (vi - 1), serie = "EURO STOXX 50 (rebuilt)"))
 g1 <- ggplot(gg, aes(seduta, valore, colour = serie)) + geom_line(linewidth = 0.9) + geom_hline(yintercept = 0, colour = "grey60") +
-  scale_colour_manual(values = c("Portafoglio" = "#2166ac", "EURO STOXX 50 ricostruito" = "grey45")) +
-  labs(x = NULL, y = "Rendimento dal 2/11 (%)", colour = NULL,
-       title = sprintf("Novembre 2026: portafoglio %+.2f%%, indice %+.2f%%", 100 * Rp, 100 * Ri),
-       subtitle = "Titoli comprati alla chiusura del 2/11 e tenuti; 19 sedute") + tema
+  scale_colour_manual(values = c("Portfolio" = "#2166ac", "EURO STOXX 50 (rebuilt)" = "grey45")) +
+  labs(x = NULL, y = "Return since 2 Nov (%)", colour = NULL,
+       title = sprintf("November 2026: portfolio %+.2f%%, index %+.2f%%", 100 * Rp, 100 * Ri),
+       subtitle = "Bought at the 2 Nov close and held; 19 trading days") + tema
 salva(g1, "novembre.png")
 
 ab <- rbind(head(attr_t, 6), tail(attr_t, 6))
 g2 <- ggplot(ab, aes(reorder(titolo, contributo), contributo, fill = contributo > 0)) + geom_col(show.legend = FALSE) +
   coord_flip() + scale_fill_manual(values = c("TRUE" = "#2166ac", "FALSE" = "#d6604d")) +
-  labs(x = NULL, y = "Contributo allo scarto (punti)", title = "Attribuzione dello scarto di novembre",
-       subtitle = "Peso attivo × (rendimento del titolo − rendimento dell'indice); i 6 migliori e i 6 peggiori") + tema
+  labs(x = NULL, y = "Contribution to excess return (points)", title = "November excess return attribution",
+       subtitle = "Active weight × (stock return − index return); top 6 and bottom 6") + tema
 salva(g2, "novembre_attribuzione.png", h = 5)
 
 g3 <- ggplot(data.frame(x = 100 * sim), aes(x)) + geom_histogram(bins = 60, fill = "grey70") +
   geom_vline(xintercept = 100 * (Rp - Ri), colour = "#2166ac", linewidth = 1) +
-  labs(x = "Scarto dall'indice in 19 sedute (punti)", y = NULL,
-       title = "Lo scarto di novembre contro il caso",
-       subtitle = sprintf("20.000 mesi simulati senza capacità di scelta (block bootstrap); la linea è il risultato reale, p = %.3f", p_boot)) + tema
+  labs(x = "Excess return over 19 trading days (points)", y = NULL,
+       title = "November excess return vs luck",
+       subtitle = sprintf("20,000 simulated months with no selection skill (block bootstrap); the line is the actual result, p = %.3f", p_boot)) + tema
 salva(g3, "novembre_bootstrap.png")

@@ -85,19 +85,19 @@ qt <- data.frame(ticker = t$ticker, titolo = t$titolo, gruppo = t$gruppo, peso_i
 write.csv(qt[order(-qt$peso_finale), ], "output/tabelle/quote_rischio.csv", row.names = FALSE)
 
 # --- Grafici -----------------------------------------------------------------------------------------
-qt$tipo <- ifelse(qt$peso_attivo > 0, "Sovrappeso", "Sottopeso")
+qt$tipo <- ifelse(qt$peso_attivo > 0, "Overweight", "Underweight")
 top <- head(qt[order(-abs(qt$quota_rischio)), ], 20)
 g1 <- ggplot(top, aes(reorder(titolo, quota_rischio), quota_rischio, fill = tipo)) + geom_col() +
   geom_hline(yintercept = par$max_quota, linetype = 2) + coord_flip() +
-  scale_y_continuous(labels = scales::percent) + scale_fill_manual(values = c(Sovrappeso = "#2166ac", Sottopeso = "#d6604d")) +
-  labs(x = NULL, y = "Quota del rischio attivo (ultimi 5 mesi)", fill = NULL,
-       title = "Da dove viene il rischio attivo", subtitle = "I 20 titoli con la quota più alta; tratteggio = limite del 15%") + tema
+  scale_y_continuous(labels = scales::percent) + scale_fill_manual(values = c(Overweight = "#2166ac", Underweight = "#d6604d")) +
+  labs(x = NULL, y = "Share of active risk (last 5 months)", fill = NULL,
+       title = "Where the active risk comes from", subtitle = "The 20 stocks with the largest share; dashed line = 15% limit") + tema
 salva(g1, "quote_rischio.png", h = 6)
 
 dfm <- data.frame(data = as.Date(names(sc))[par$finestra_te:n], te = te_mob)
 g2 <- ggplot(dfm, aes(data, te)) + geom_line(colour = "#2166ac") +
   geom_hline(yintercept = par$max_te, linetype = 2, colour = "#d6604d") +
   scale_y_continuous(labels = scales::percent, limits = c(0, 0.055)) +
-  labs(x = NULL, y = NULL, title = "Tracking error su tre mesi mobili, con i pesi finali",
-       subtitle = "Il limite del 5% (tratteggio) non viene mai superato in 702 finestre") + tema
+  labs(x = NULL, y = NULL, title = "Rolling three-month tracking error, final weights",
+       subtitle = "The 5% limit (dashed line) is never breached in 702 windows") + tema
 salva(g2, "te_mobile.png")

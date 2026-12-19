@@ -74,12 +74,12 @@ write.csv(tab, "output/tabelle/regola_pesi.csv", row.names = FALSE)
 print(tab[order(-tab$peso_finale), c("titolo", "convinzione", "peso_indice", "passo4", "passo5_algoritmo", "peso_finale")][1:28, ], row.names = FALSE, digits = 3)
 
 # Grafico: pesi attivi finali, colorati per convinzione
-tab$giudizio <- factor(ifelse(conv > 0, "Positivo", ifelse(conv == 0, "Neutrale", "Negativo")),
-                       levels = c("Positivo", "Neutrale", "Negativo"))
+tab$giudizio <- factor(ifelse(conv > 0, "Positive", ifelse(conv == 0, "Neutral", "Negative")),
+                       levels = c("Positive", "Neutral", "Negative"))
 tab$attivo <- tab$peso_finale - tab$peso_indice
 g <- ggplot(tab[abs(tab$attivo) > 0.005, ], aes(reorder(titolo, attivo), attivo, fill = giudizio)) + geom_col() + coord_flip() +
-  scale_fill_manual(values = c(Positivo = "#2166ac", Neutrale = "grey60", Negativo = "#d6604d")) +
-  labs(x = NULL, y = "Peso attivo (punti percentuali)", fill = "Giudizio sui conti",
-       title = "Dal giudizio al peso: il portafoglio finale contro l'indice",
-       subtitle = "28 titoli; i neutrali ASML e Schneider e il negativo Santander restano per i limiti di rischio (passo 5)") + tema
+  scale_fill_manual(values = c(Positive = "#2166ac", Neutral = "grey60", Negative = "#d6604d")) +
+  labs(x = NULL, y = "Active weight (percentage points)", fill = "Fundamental view",
+       title = "From view to weight: final portfolio vs the index",
+       subtitle = "28 stocks; neutral ASML and Schneider and negative Santander are kept by the risk limits (step 5)") + tema
 salva(g, "pesi_attivi.png", h = 8)

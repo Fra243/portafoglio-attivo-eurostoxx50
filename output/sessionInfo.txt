@@ -7,7 +7,7 @@ BLAS:   /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRbla
 LAPACK: /Library/Frameworks/R.framework/Versions/4.5-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.1
 
 locale:
-[1] it_IT/it_IT/it_IT/C/it_IT/it_IT
+[1] it_IT/it_IT/it_IT/C/C/it_IT
 
 time zone: Europe/Rome
 tzcode source: internal

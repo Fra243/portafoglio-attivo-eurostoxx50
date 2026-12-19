@@ -1,112 +1,112 @@
-# Battere l'EURO STOXX 50 senza prendere più rischio di mercato
+# Beating the EURO STOXX 50 without taking more market risk
 
-**Un modello che trasforma i giudizi su 50 titoli in pesi di portafoglio controllati dal rischio, verificato fuori campione e messo alla prova con test statistici.**
+**A model that turns views on 50 stocks into risk-controlled portfolio weights, tested out of sample and challenged with statistical tests.**
 
 ![R](https://img.shields.io/badge/R-276DC3?logo=r&logoColor=white)
 ![Excel](https://img.shields.io/badge/Excel-217346?logo=microsoftexcel&logoColor=white)
-![ANOVA](https://img.shields.io/badge/ANOVA-test%20di%20permutazione-555)
-![Bootstrap](https://img.shields.io/badge/block%20bootstrap-backtest%20VaR-555)
+![ANOVA](https://img.shields.io/badge/ANOVA-permutation%20test-555)
+![Bootstrap](https://img.shields.io/badge/block%20bootstrap-VaR%20backtest-555)
 ![Risk](https://img.shields.io/badge/risk%20budgeting-tracking%20error%20%C2%B7%20CVaR-555)
 
 | | |
 |---|---|
-| **Domanda** | Si può fare meglio dell'indice in un mese senza ottenere il vantaggio da un beta più alto, cioè scommettendo sulla direzione del mercato? |
-| **Metodo** | ANOVA per capire dove cercare il vantaggio → regola in 5 passi dai giudizi ai pesi → budget di rischio → verifica fuori campione → test sulle ipotesi |
-| **Risultato** | **+1,04 punti sull'indice** in 19 sedute (+0,04% contro −1,00%), alfa di Jensen **+0,98**, beta 0,96. Le scelte sui titoli valgono +0,99 punti, il beta solo +0,03. |
-| **Quanto è solido** | Un block bootstrap dà p = 0,07: il risultato è incoraggiante, ma un mese non basta per escludere la fortuna. |
+| **Question** | Can a portfolio beat the index over one month without getting its edge from a higher beta, i.e. from betting on market direction? |
+| **Method** | ANOVA to find where the edge lies → 5-step rule from views to weights → risk budget → out-of-sample test → tests of the model's assumptions |
+| **Result** | **+1.04 points over the index** in 19 trading days (+0.04% vs −1.00%), Jensen's alpha **+0.98**, beta 0.96. Stock selection accounts for +0.99 points, beta for only +0.03. |
+| **How robust** | A block bootstrap gives p = 0.07: the result is encouraging, but one month is not enough to rule out luck. |
 
-![Novembre 2026: portafoglio contro indice](output/grafici/novembre.png)
+![November 2026: portfolio vs index](output/grafici/novembre.png)
 
-## Le risposte del progetto
+## What the project answers
 
-### 1. Dove sta il vantaggio? Nella singola società, non nel settore o nel paese
+### 1. Where is the edge? In the individual company, not in sector or country
 
-Un'ANOVA ripetuta su **616 settimane** (2015-2026) regredisce il rendimento di ogni titolo meno l'indice su settore e paese. Il settore spiega il 26% delle differenze fra titoli e il paese il 7%; insieme arrivano al 31%. Il restante **69% non dipende né dal settore né dal paese**: è legato alla singola società e a fattori di stile (dimensione, valore, momentum) che questa analisi non separa. Per questo ho cercato il vantaggio nell'analisi dei singoli titoli e non nella scelta dei settori.
+An ANOVA repeated over **616 weeks** (2015-2026) regresses each stock's return minus the index on sector and country. Sector explains 26% of the differences between stocks and country 7%; together they reach 31%. The remaining **69% is explained by neither sector nor country**: it comes from the individual company and from style factors (size, value, momentum) that this analysis does not separate. This is why I looked for the edge in single-stock analysis rather than in sector allocation.
 
-Il test di permutazione esclude che il risultato sia un artefatto: con le etichette di settore assegnate a caso, in 500 prove l'R² medio arriva al massimo al 10%, contro il 26% osservato (p = 0,002).
+A permutation test rules out an artefact: with sector labels assigned at random, the mean R² never exceeds 10% in 500 shuffles, against the 26% observed (p = 0.002).
 
-![ANOVA settore e paese](output/grafici/anova_settore_paese.png)
+![ANOVA by sector and country](output/grafici/anova_settore_paese.png)
 
-### 2. Come si passa dal giudizio al peso? Con una regola uguale per tutti
+### 2. How does a view become a weight? Through one rule applied to every stock
 
-Ogni titolo ha una convinzione da −2 a +2, ricavata dall'analisi fondamentale e tecnica. Una regola in cinque passi la trasforma in peso, così nessun peso è deciso a mano:
+Each stock has a conviction from −2 to +2, based on fundamental and technical analysis. A five-step rule turns it into a weight, so no weight is set by hand:
 
-1. escono i giudizi negativi e i neutrali isolati, e si liberano 42,39 punti di peso;
-2. i neutrali che si muovono insieme ad altri titoli (banche, aerospazio, …) restano al peso dell'indice;
-3. il peso liberato va ai positivi: `peso = peso_indice × (1 + convinzione × L/Σ)`;
-4. nessun titolo supera il 10% del portafoglio;
-5. un titolo che genera più del 15% del rischio attivo, o un gruppo che ne genera più del 20%, rientra verso l'indice a piccoli passi.
+1. negative views and isolated neutral views are dropped, freeing 42.39 points of weight;
+2. neutral stocks that move together with others (banks, aerospace, …) stay at index weight;
+3. the freed weight goes to the positive views: `weight = index_weight × (1 + conviction × L/Σ)`;
+4. no stock exceeds 10% of the portfolio;
+5. a stock generating more than 15% of the active risk, or a group generating more than 20%, is moved back toward the index in small steps.
 
-L'implementazione in R riproduce esattamente i passi 1–4 del modello Excel. Il passo 5, che era stato applicato a mano, è riscritto come algoritmo e arriva a **0,19 punti** dai pesi effettivi.
+The R implementation reproduces steps 1–4 of the Excel model exactly. Step 5, originally applied by hand, is rewritten as an algorithm and lands within **0.19 points** of the actual weights.
 
-![Pesi attivi](output/grafici/pesi_attivi.png)
+![Active weights](output/grafici/pesi_attivi.png)
 
-### 3. Il rischio resta sotto controllo? Sì, ogni limite è verificato dal codice
+### 3. Is risk under control? Yes, every limit is checked by the code
 
-| Limite | Valore nel portafoglio |
+| Limit | Portfolio value |
 |---|---|
-| Tracking error ≤ 5% | 2,34% ex ante (2,56% con covarianza Ledoit-Wolf); 2,53% sui 3 anni; mai sopra il 5% in 702 finestre mobili di 3 mesi |
-| Peso di un titolo ≤ 10% | 8,86% (Allianz) |
-| Rischio attivo di un titolo ≤ 15% | 14,4% (ASML); 11,5% con covarianza Ledoit-Wolf |
-| Rischio attivo di un gruppo correlato ≤ 20% | 19,8% (banche) |
-| Rating ESG MSCI medio ≥ indice | 6,17 contro 6,10 |
+| Tracking error ≤ 5% | 2.34% ex ante (2.56% with Ledoit-Wolf covariance); 2.53% over 3 years; never above 5% in 702 rolling 3-month windows |
+| Single-stock weight ≤ 10% | 8.86% (Allianz) |
+| Single-stock share of active risk ≤ 15% | 14.4% (ASML); 11.5% with Ledoit-Wolf covariance |
+| Correlated-group share of active risk ≤ 20% | 19.8% (banks) |
+| Weighted MSCI ESG rating ≥ index | 6.17 vs 6.10 |
 
-Se un limite non è rispettato, lo script si ferma con un errore (`stopifnot`). Con 50 titoli e 106 sedute la covarianza campionaria è rumorosa e tende a sottostimare il rischio: per questo ricalcolo il tracking error anche con lo stimatore di Ledoit-Wolf, che sale di 0,2 punti e resta lontano dal limite. Sui 3 anni il beta spiega solo il 6,5% della varianza dello scarto dall'indice: **lo scarto viene dalle scelte sui titoli, non dal mercato**.
+If a limit is breached, the script stops with an error (`stopifnot`). With 50 stocks and 106 trading days the sample covariance is noisy and tends to understate risk, so I also compute the tracking error with the Ledoit-Wolf shrinkage estimator: it rises by 0.2 points and stays far from the limit. Over 3 years beta explains only 6.5% of the variance of the active return: **the active return comes from stock selection, not from the market**.
 
-![Quote del rischio attivo](output/grafici/quote_rischio.png)
+![Shares of active risk](output/grafici/quote_rischio.png)
 
-### 4. Il risultato di novembre è merito o fortuna?
+### 4. Was November skill or luck?
 
-- **Contro il caso:** in 20.000 mesi simulati senza capacità di scelta (block bootstrap sugli scarti dei 3 anni), uno scarto di +1,04 punti o più compare nel 6,8% dei casi.
-- **Beta o scelte:** scomponendo ogni seduta in `(β − 1) × indice` più il resto, le scelte sui titoli risultano positive sia nei giorni di ribasso (+0,44) sia in quelli di rialzo (+0,55).
-- **Attribuzione per titolo:** i contributi maggiori vengono da Sanofi (+0,32), Allianz (+0,31) e dal sottopeso su ASML (+0,28); i costi maggiori da Siemens (−0,19), Santander (−0,18) e SAP (−0,17).
+- **Against chance:** in 20,000 months simulated with no selection skill (block bootstrap on 3 years of active returns), an excess return of +1.04 points or more occurs in 6.8% of cases.
+- **Beta or selection:** splitting each day into `(β − 1) × index` plus the rest, stock selection is positive both on down days (+0.44) and on up days (+0.55).
+- **Attribution by stock:** the largest contributions come from Sanofi (+0.32), Allianz (+0.31) and the ASML underweight (+0.28); the largest costs from Siemens (−0.19), Santander (−0.18) and SAP (−0.17).
 
 ![Bootstrap](output/grafici/novembre_bootstrap.png)
 
 <details>
-<summary><b>Test sulle ipotesi del modello di rischio</b></summary>
+<summary><b>Tests of the risk model's assumptions</b></summary>
 
-| Test sullo scarto giornaliero (3 anni) | Risultato | Conseguenza |
+| Test on the daily active return (3 years) | Result | Consequence |
 |---|---|---|
-| Jarque-Bera | p < 0,001, curtosi 4,1 | code più spesse della normale: oltre al tracking error serve il CVaR storico (1,33 punti al mese) |
-| Ljung-Box, 10 ritardi | p = 0,55 | nessuna autocorrelazione: scalare il tracking error con √t è lecito |
-| Kupiec, VaR storico 95% mobile | 26 superamenti su 514 giorni (5,1%), p = 0,95 | il VaR è ben calibrato |
+| Jarque-Bera | p < 0.001, kurtosis 4.1 | fatter tails than the normal: tracking error alone is not enough, so I add historical CVaR (1.33 points per month) |
+| Ljung-Box, 10 lags | p = 0.55 | no autocorrelation: scaling tracking error by √t is valid |
+| Kupiec, rolling 95% historical VaR | 26 breaches in 514 days (5.1%), p = 0.95 | the VaR is well calibrated |
 
-Nelle finestre di coda l'indice era in rialzo 34 volte su 38: il rischio vero del portafoglio non è un crollo del mercato, ma un rialzo improvviso dei titoli tenuti sotto il peso.
+In the tail windows the index was rising 34 times out of 38: the portfolio's real risk is not a market crash but a sudden rally in the underweight stocks.
 
-![Backtest del VaR](output/grafici/backtest_var.png)
+![VaR backtest](output/grafici/backtest_var.png)
 </details>
 
-## Limiti
+## Limitations
 
-- Le misure sui 3 anni applicano **i pesi e i titoli di oggi** al passato: descrivono il portafoglio, non un track record, e non tengono conto dei titoli usciti dall'indice.
-- La verifica copre 19 sedute e il p ≈ 0,07 non permette di escludere la fortuna.
-- Una regola di monitoraggio scattata il 20/11 (Infineon) ha usato dati della prima metà del mese. Vale 0,13 punti: novembre è una verifica di coerenza, non una prova del tutto indipendente.
-- Le convinzioni −2…+2 vengono da un'analisi fondamentale qualitativa, che il codice non può riprodurre.
-- Il portafoglio supera di 1,4 punti il limite UCITS 5/10/40, che non era un vincolo del mandato.
-- Il confronto con l'indice non considera i costi di transazione.
+- The 3-year measures apply **today's weights and constituents** to the past: they describe the portfolio, not a track record, and ignore stocks that left the index.
+- The test covers 19 trading days, and p ≈ 0.07 does not rule out luck.
+- A monitoring rule triggered on 20 Nov (Infineon) used data from the first half of the month. It is worth 0.13 points, so November is a consistency check rather than a fully independent test.
+- The −2…+2 convictions come from qualitative fundamental analysis that the code cannot reproduce.
+- The portfolio exceeds the UCITS 5/10/40 limit by 1.4 points; this was not a mandate constraint.
+- The comparison with the index ignores transaction costs.
 
-## Competenze
+## Skills
 
-Inferenza statistica (ANOVA, test di permutazione, bootstrap a blocchi, Jarque-Bera, Ljung-Box, Kupiec) · modellazione del rischio (tracking error, scomposizione del rischio attivo, covarianza Ledoit-Wolf, VaR e CVaR storici, backtest) · CAPM e alfa di Jensen · performance attribution · costruzione di portafoglio con vincoli · R (ggplot2) · Excel con modelli a formule visibili · riproducibilità (pipeline unica, dati e output versionati)
+Statistical inference (ANOVA, permutation tests, block bootstrap, Jarque-Bera, Ljung-Box, Kupiec) · risk modelling (tracking error, active risk decomposition, Ledoit-Wolf covariance, historical VaR and CVaR, backtesting) · CAPM and Jensen's alpha · performance attribution · constrained portfolio construction · R (ggplot2) · Excel models with visible formulas · reproducibility (single pipeline, versioned data and outputs)
 
-## Struttura e riproduzione
+## Structure and reproduction
 
 ```
-data/          dati di input in CSV (estratti con data-raw/estrai_da_excel.R)
-R/             01 ANOVA · 02 regola dei pesi · 03 rischio · 04 verifica di novembre · 05 test
-output/        tabelle e grafici prodotti dagli script
-docs/          modello Excel con le formule visibili
+data/          input data as CSV (extracted with data-raw/estrai_da_excel.R)
+R/             01 ANOVA · 02 weighting rule · 03 risk · 04 November test · 05 risk-model tests
+output/        tables (tabelle/) and charts (grafici/) produced by the scripts
+docs/          Excel model with visible formulas
 ```
 
 ```bash
-Rscript esegui_tutto.R      # circa un minuto; richiede R ≥ 4.1 con ggplot2 e scales
+Rscript esegui_tutto.R      # about one minute; requires R ≥ 4.1 with ggplot2 and scales
 ```
 
-Ogni numero di questa pagina è prodotto dagli script e coincide con il modello Excel.
+Every number on this page is produced by the scripts and matches the Excel model. Code comments, output tables and the Excel model are in Italian.
 
-**Excel e R.** Il modello è nato in Excel ([`docs/modello_portafoglio.xlsx`](docs/modello_portafoglio.xlsx)), con le formule visibili perché chiunque potesse controllare ogni peso cella per cella. R lo riproduce dai dati e aggiunge quello che in un foglio di calcolo non si fa: l'ANOVA settimana per settimana, i test di permutazione, il bootstrap e il backtest.
+**Excel and R.** The model was built in Excel ([`docs/modello_portafoglio.xlsx`](docs/modello_portafoglio.xlsx)) with visible formulas, so that anyone can check every weight cell by cell. R reproduces it from the data and adds what a spreadsheet cannot do: the week-by-week ANOVA, permutation tests, bootstrap and backtest.
 
-**Dati.** Prezzi giornalieri rettificati da Yahoo Finance (9/11/2023–27/11/2026), composizione e pesi dell'indice da STOXX (novembre 2026), rating ESG MSCI da MarketScreener (23/11/2026). I dati sono riportati solo per rendere riproducibile l'analisi. L'analisi titolo per titolo dei 50 componenti, da cui vengono le convinzioni, è disponibile su richiesta.
+**Data.** Adjusted daily prices from Yahoo Finance (9 Nov 2023 – 27 Nov 2026), index composition and weights from STOXX (November 2026), MSCI ESG ratings from MarketScreener (23 Nov 2026). The data are included only to make the analysis reproducible. The stock-by-stock analysis of the 50 constituents, from which the convictions come, is available on request.
 
-**Uso dell'AI.** Nel progetto ho usato Claude (Anthropic) come assistente: per velocizzare la scrittura e la revisione del codice e dei testi, e per avere consigli. L'impostazione del progetto, le scelte di metodo, il controllo dei risultati e le conclusioni sono mie.
+**Use of AI.** I used Claude (Anthropic) as an assistant to speed up writing and reviewing code and text, and for advice. The project design, methodological choices, verification of results and conclusions are mine.
