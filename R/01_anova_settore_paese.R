@@ -53,11 +53,16 @@ write.csv(per_anno, "output/tabelle/anova_per_anno.csv", row.names = FALSE)
 
 lg <- rbind(data.frame(anno = per_anno$anno, r2 = per_anno$r2_settore, fattore = "Sector"),
             data.frame(anno = per_anno$anno, r2 = per_anno$r2_paese, fattore = "Country"))
-g <- ggplot(lg, aes(factor(anno), r2, fill = fattore)) + geom_col(position = "dodge") +
-  scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
-  scale_fill_manual(values = c(Sector = "#2166ac", Country = "#d6604d")) +
-  labs(x = NULL, y = "Mean adjusted R²", fill = NULL,
-       title = "Sector explains differences between stocks about four times more than country",
-       subtitle = sprintf("ANOVA over %d weeks, 2015-2026: sector %s, country %s, together %s; the rest is not explained by either",
-                          nrow(an), pct(mean(an$r2_settore), 0), pct(mean(an$r2_paese), 0), pct(mean(an$r2_insieme), 0))) + tema
+soglia <- max(perm_s)
+g <- ggplot(lg, aes(anno, r2, colour = fattore)) +
+  geom_line(linewidth = 1.2) + geom_point(size = 2.2) +
+  geom_text(data = lg[lg$anno == max(lg$anno), ], aes(label = fattore), hjust = -0.25, fontface = "bold", size = 4) +
+  scale_colour_manual(values = c(Sector = col$port, Country = col$neg), guide = "none") +
+  scale_y_continuous(labels = scales::percent_format(accuracy = 1), limits = c(0, 0.37)) +
+  scale_x_continuous(breaks = 2015:2026, expand = expansion(mult = c(0.02, 0.12))) +
+  labs(x = NULL, y = "Share of cross-stock differences explained (mean adj. R²)",
+       title = sprintf("Sector and country explain only %s of what moves a stock vs the index", pct(mean(an$r2_insieme), 0)),
+       subtitle = sprintf("Weekly ANOVA on %d weeks (2015-2026): sector %s, country %s, stable over time.\nThe other %s is stock-specific, so that is where to look for an edge",
+                          nrow(an), pct(mean(an$r2_settore), 0), pct(mean(an$r2_paese), 0), pct(1 - mean(an$r2_insieme), 0)),
+       caption = fonte) + tema
 salva(g, "anova_settore_paese.png")

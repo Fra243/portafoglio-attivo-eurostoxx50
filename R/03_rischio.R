@@ -89,9 +89,13 @@ qt$tipo <- ifelse(qt$peso_attivo > 0, "Overweight", "Underweight")
 top <- head(qt[order(-abs(qt$quota_rischio)), ], 20)
 g1 <- ggplot(top, aes(reorder(titolo, quota_rischio), quota_rischio, fill = tipo)) + geom_col() +
   geom_hline(yintercept = par$max_quota, linetype = 2) + coord_flip() +
-  scale_y_continuous(labels = scales::percent) + scale_fill_manual(values = c(Overweight = "#2166ac", Underweight = "#d6604d")) +
-  labs(x = NULL, y = "Share of active risk (last 5 months)", fill = NULL,
-       title = "Where the active risk comes from", subtitle = "The 20 stocks with the largest share; dashed line = 15% limit") + tema
+  annotate("text", x = 10, y = par$max_quota, label = "15% limit per stock", angle = 90, vjust = -0.6, size = 3.4, colour = "grey30") +
+  geom_hline(yintercept = 0, colour = "grey40") +
+  scale_y_continuous(labels = scales::percent) + scale_fill_manual(values = c(Overweight = col$port, Underweight = col$neg)) +
+  labs(x = NULL, y = "Share of the portfolio's active risk", fill = NULL,
+       title = sprintf("No single bet dominates: the largest takes %s of the risk", pct(max(ra$quota), 0)),
+       subtitle = "Top 20 contributors to tracking error (covariance of the last 106 days).\nNegative shares are positions that offset other bets and lower the total risk",
+       caption = fonte) + tema + theme(panel.grid.major.y = element_blank())
 salva(g1, "quote_rischio.png", h = 6)
 
 dfm <- data.frame(data = as.Date(names(sc))[par$finestra_te:n], te = te_mob)

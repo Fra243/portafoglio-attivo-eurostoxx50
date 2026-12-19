@@ -50,8 +50,17 @@ quote_gruppo <- function(quota, gruppo) {
   g <- tapply(quota, gruppo, sum); g[names(g) != ""]
 }
 
-tema <- theme_minimal(base_size = 11) +
-  theme(plot.title = element_text(face = "bold"), plot.title.position = "plot",
-        panel.grid.minor = element_blank(), legend.position = "top")
-salva <- function(g, nome, w = 8, h = 4.8) ggsave(file.path("output/grafici", nome), g, width = w, height = h, dpi = 150, bg = "white")
+# Stile comune dei grafici: titolo = il risultato, sottotitolo = come leggerlo, didascalia = fonte
+col <- list(port = "#1f4e79", indice = "grey55", neg = "#c0392b", chiaro = "#9ecae1", testo = "grey30")
+tema <- theme_minimal(base_size = 12) +
+  theme(plot.title = element_text(face = "bold", size = 15, margin = margin(b = 4)),
+        plot.subtitle = element_text(colour = col$testo, margin = margin(b = 10)),
+        plot.caption = element_text(colour = "grey50", size = 9, hjust = 0),
+        plot.title.position = "plot", plot.caption.position = "plot",
+        panel.grid.minor = element_blank(), panel.grid.major = element_line(colour = "grey92"),
+        axis.title = element_text(colour = col$testo, size = 10.5),
+        legend.position = "top", legend.justification = "left", legend.title = element_text(size = 10.5),
+        plot.margin = margin(12, 16, 10, 12))
+fonte <- "Source: Yahoo Finance prices, STOXX index weights; own calculations."
+salva <- function(g, nome, w = 9, h = 5.2) ggsave(file.path("output/grafici", nome), g, width = w, height = h, dpi = 150, bg = "white")
 pct <- function(x, d = 2) sprintf(paste0("%.", d, "f%%"), 100 * x)

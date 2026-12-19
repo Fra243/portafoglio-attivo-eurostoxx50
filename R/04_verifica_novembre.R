@@ -74,11 +74,22 @@ write.csv(data.frame(misura = c("rendimento_portafoglio", "rendimento_indice", "
 # Grafici
 gg <- rbind(data.frame(seduta = d$date_nov, valore = 100 * (vp - 1), serie = "Portfolio"),
             data.frame(seduta = d$date_nov, valore = 100 * (vi - 1), serie = "EURO STOXX 50 (rebuilt)"))
-g1 <- ggplot(gg, aes(seduta, valore, colour = serie)) + geom_line(linewidth = 0.9) + geom_hline(yintercept = 0, colour = "grey60") +
-  scale_colour_manual(values = c("Portfolio" = "#2166ac", "EURO STOXX 50 (rebuilt)" = "grey45")) +
-  labs(x = NULL, y = "Return since 2 Nov (%)", colour = NULL,
-       title = sprintf("November 2026: portfolio %+.2f%%, index %+.2f%%", 100 * Rp, 100 * Ri),
-       subtitle = "Bought at the 2 Nov close and held; 19 trading days") + tema
+nastro <- data.frame(seduta = d$date_nov, p = 100 * (vp - 1), i = 100 * (vi - 1))
+ultimo <- gg[gg$seduta == max(gg$seduta), ]
+g1 <- ggplot(gg, aes(seduta, valore)) +
+  geom_ribbon(data = nastro, aes(seduta, ymin = pmin(p, i), ymax = pmax(p, i)), inherit.aes = FALSE, fill = col$chiaro, alpha = 0.5) +
+  geom_hline(yintercept = 0, colour = "grey60") +
+  geom_line(aes(colour = serie), linewidth = 1.2) +
+  geom_point(data = ultimo, aes(colour = serie), size = 2.5) +
+  geom_text(data = ultimo, aes(colour = serie, label = sprintf("%s %+.2f%%", sub(" (rebuilt)", "", serie, fixed = TRUE), valore)),
+            hjust = -0.08, fontface = "bold", size = 3.8) +
+  scale_colour_manual(values = c("Portfolio" = col$port, "EURO STOXX 50 (rebuilt)" = col$indice), guide = "none") +
+  scale_x_date(date_labels = "%d %b", date_breaks = "1 week", expand = expansion(mult = c(0.02, 0.34))) +
+  labs(x = NULL, y = "Cumulative return since 2 Nov (%)",
+       title = sprintf("Out of sample, the portfolio beat the index by %.2f points in November", 100 * (Rp - Ri)),
+       subtitle = sprintf("Weights fixed at the 2 Nov close and held for 19 trading days.\nStock selection added value on both up days (%+.2f pts) and down days (%+.2f pts)",
+                         scomp$dovuto_alle_scelte[2], scomp$dovuto_alle_scelte[1]),
+       caption = fonte) + tema
 salva(g1, "novembre.png")
 
 ab <- rbind(head(attr_t, 6), tail(attr_t, 6))
@@ -88,9 +99,16 @@ g2 <- ggplot(ab, aes(reorder(titolo, contributo), contributo, fill = contributo 
        subtitle = "Active weight × (stock return − index return); top 6 and bottom 6") + tema
 salva(g2, "novembre_attribuzione.png", h = 5)
 
-g3 <- ggplot(data.frame(x = 100 * sim), aes(x)) + geom_histogram(bins = 60, fill = "grey70") +
-  geom_vline(xintercept = 100 * (Rp - Ri), colour = "#2166ac", linewidth = 1) +
+reale <- 100 * (Rp - Ri)
+g3 <- ggplot(data.frame(x = 100 * sim), aes(x, fill = x >= reale)) +
+  geom_histogram(binwidth = 0.08, boundary = reale, colour = "white", linewidth = 0.1) +
+  geom_vline(xintercept = reale, colour = col$port, linewidth = 1) +
+  annotate("label", x = reale + 0.08, y = Inf, vjust = 1.3, hjust = 0, size = 3.6, label.size = 0, fill = "white",
+           colour = col$port, label = sprintf("November: %+.2f pts\nmatched by luck in only\n%s of random months", reale, pct(p_boot, 1))) +
+  scale_fill_manual(values = c("TRUE" = col$port, "FALSE" = "grey80"), guide = "none") +
+  scale_y_continuous(labels = NULL) +
   labs(x = "Excess return over 19 trading days (points)", y = NULL,
-       title = "November excess return vs luck",
-       subtitle = sprintf("20,000 simulated months with no selection skill (block bootstrap); the line is the actual result, p = %.3f", p_boot)) + tema
+       title = "Skill or luck? Encouraging, but one month is not proof",
+       subtitle = "20,000 simulated months with no stock-picking skill (block bootstrap of 3 years of daily active returns).\nOnly the blue tail does as well as November: p = %.3f" |> sprintf(p_boot),
+       caption = fonte) + tema + theme(panel.grid.major.y = element_blank())
 salva(g3, "novembre_bootstrap.png")

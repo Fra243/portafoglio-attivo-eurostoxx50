@@ -78,8 +78,10 @@ tab$giudizio <- factor(ifelse(conv > 0, "Positive", ifelse(conv == 0, "Neutral",
                        levels = c("Positive", "Neutral", "Negative"))
 tab$attivo <- tab$peso_finale - tab$peso_indice
 g <- ggplot(tab[abs(tab$attivo) > 0.005, ], aes(reorder(titolo, attivo), attivo, fill = giudizio)) + geom_col() + coord_flip() +
-  scale_fill_manual(values = c(Positive = "#2166ac", Neutral = "grey60", Negative = "#d6604d")) +
-  labs(x = NULL, y = "Active weight (percentage points)", fill = "Fundamental view",
-       title = "From view to weight: final portfolio vs the index",
-       subtitle = "28 stocks; neutral ASML and Schneider and negative Santander are kept by the risk limits (step 5)") + tema
+  geom_hline(yintercept = 0, colour = "grey40") +
+  scale_fill_manual(values = c(Positive = col$port, Neutral = "grey70", Negative = col$neg)) +
+  labs(x = NULL, y = "Active weight vs the index (percentage points)", fill = "View on the stock",
+       title = "Every weight follows from the view on the stock",
+       subtitle = "Positive views are overweighted, negative ones dropped. ASML, Schneider and Santander stay\npartly in the portfolio because removing them would breach the risk limits (step 5)",
+       caption = fonte) + tema + theme(panel.grid.major.y = element_blank())
 salva(g, "pesi_attivi.png", h = 8)

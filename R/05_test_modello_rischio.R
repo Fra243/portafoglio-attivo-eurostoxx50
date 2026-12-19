@@ -39,8 +39,10 @@ print(ris, right = FALSE, row.names = FALSE)
 
 df <- data.frame(data = as.Date(names(sc))[(fin + 1):n], scarto = sc[(fin + 1):n], var = -var_mob, ecc = ecc)
 g <- ggplot(df, aes(data)) + geom_col(aes(y = scarto), fill = "grey70", width = 1) +
-  geom_line(aes(y = var), colour = "#d6604d") + geom_point(data = df[df$ecc, ], aes(y = scarto), colour = "#d6604d", size = 1.2) +
+  geom_line(aes(y = var), colour = col$neg, linewidth = 0.8) + geom_point(data = df[df$ecc, ], aes(y = scarto), colour = col$neg, size = 1.6) +
   scale_y_continuous(labels = scales::percent) +
-  labs(x = NULL, y = "Daily active return", title = "Backtest of the 95% VaR on the active return",
-       subtitle = sprintf("Line = historical VaR on the previous 250 days; dots = breaches (%d of %d, Kupiec test p = %.2f)", x, T, p_kup)) + tema
+  labs(x = NULL, y = "Daily return vs the index",
+       title = sprintf("The risk model is well calibrated: %.1f%% breaches vs 5%% expected", 100 * ph),
+       subtitle = sprintf("Red line: 95%% VaR from the previous 250 days. Dots: days the loss exceeded it (%d of %d, Kupiec test p = %.2f)", x, T, p_kup),
+       caption = fonte) + tema
 salva(g, "backtest_var.png")
