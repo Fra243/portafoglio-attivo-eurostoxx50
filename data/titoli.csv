@@ -1,0 +1,51 @@
+"ticker","titolo","settore","paese","gruppo","convinzione","esg_msci","peso_indice","peso_finale"
+"ALV.DE","Allianz","Assicurazioni","Germania","Assicurazioni",2,7,3.88614111234481,8.86
+"SIE.DE","Siemens","Industria","Germania","",1,7,4.4715857474513,7.84
+"SAP.DE","SAP","Tecnologia","Germania","Software",2,7,4.26970828706975,7.05
+"ASML.AS","ASML Holding","Tecnologia","Paesi Bassi","Chip ed elettrificazione",0,7,8.90279600282628,6.89
+"BBVA.MC","BBVA","Banche","Spagna","Banche",1,7,3.19975774704754,5.61
+"IBE.MC","Iberdrola","Utility","Spagna","",1,7,2.93731704855153,5.16
+"ENR.DE","Siemens Energy","Industria","Germania","Chip ed elettrificazione",1,4,2.63450085797921,4.61
+"AI.PA","Air Liquide","Chimica","Francia","",1,5,2.39224790552135,4.19
+"TTE.PA","TotalEnergies","Energia","Francia","Petroliferi",0,6,4.1586756838599,4.16
+"ISP.MI","Intesa Sanpaolo","Banche","Italia","Banche",1,7,2.36196628646412,4.14
+"DTE.DE","Deutsche Telekom","Telecomunicazioni","Germania","",1,5,2.16008882608257,3.79
+"SAN.PA","Sanofi","Sanità","Francia","",1,5,1.91783587362471,3.37
+"CS.PA","AXA","Assicurazioni","Francia","Assicurazioni",1,7,1.81689714343394,3.19
+"UCG.MI","UniCredit","Banche","Italia","Banche",0,6,2.8161905723226,2.82
+"ABI.BR","AB InBev","Alimentari e bevande","Belgio","",1,6,1.60492581003331,2.81
+"SAF.PA","Safran","Industria","Francia","Aerospazio",0,4,2.75562733420814,2.76
+"AIR.PA","Airbus","Industria","Francia","Aerospazio",0,4,2.62440698496013,2.62
+"MUV2.DE","Munich Re","Assicurazioni","Germania","",1,7,1.48379933380438,2.6
+"ITX.MC","Inditex","Distribuzione","Spagna","",1,6,1.32229736549914,2.32
+"ARGX.BR","Argenx","Sanità","Belgio","",1,5,1.2516402543656,2.19
+"DHL.DE","DHL Group","Industria","Germania","",1,5,1.22135863530837,2.14
+"DB1.DE","Deutsche Börse","Servizi finanziari","Germania","",1,7,1.19107701625114,2.09
+"RACE.MI","Ferrari","Auto","Italia","",1,4,0.97910568285051,1.72
+"IFX.DE","Infineon","Tecnologia","Germania","Chip ed elettrificazione",1,6,1.68567679418593,1.69
+"SU.PA","Schneider Electric","Industria","Francia","Chip ed elettrificazione",0,7,3.80539012819219,1.64
+"NDA-FI.HE","Nordea","Banche","Finlandia","Banche",0,7,1.38286060361361,1.38
+"SAN.MC","Banco Santander","Banche","Spagna","Banche",-1,6,4.23942666801252,1.28
+"RMS.PA","Hermès","Beni di consumo","Francia","Lusso",0,6,1.08004441304128,1.08
+"BNP.PA","BNP Paribas","Banche","Francia","Banche",-1,7,2.4124356515595,0
+"MC.PA","LVMH","Beni di consumo","Francia","Lusso",-1,5,2.29130917533057,0
+"INGA.AS","ING Groep","Banche","Paesi Bassi","Banche",-1,7,2.13990108004441,0
+"OR.PA","L'Oréal","Beni di consumo","Francia","",0,6,2.08943171494903,0
+"ENEL.MI","Enel","Utility","Italia","",0,6,1.58473806399515,0
+"DG.PA","Vinci","Costruzioni","Francia","",0,5,1.48379933380438,0
+"DBK.DE","Deutsche Bank","Banche","Germania","Banche",-1,6,1.45351771474715,0
+"ENI.MI","Eni","Energia","Italia","Petroliferi",-1,6,1.12041990511759,0
+"BAYN.DE","Bayer","Sanità","Germania","",0,6,1.09013828606036,0
+"RHM.DE","Rheinmetall","Industria","Germania","",-1,5,1.09013828606036,0
+"BAS.DE","BASF","Chimica","Germania","",-1,4,1.05985666700313,0
+"PRX.AS","Prosus","Tecnologia","Paesi Bassi","",-1,6,1.04976279398405,0
+"EL.PA","EssilorLuxottica","Sanità","Francia","",0,6,0.999293428888665,0
+"BN.PA","Danone","Alimentari e bevande","Francia","",0,7,0.89835469869789,0
+"SGO.PA","Saint-Gobain","Costruzioni","Francia","",-1,5,0.797415968507116,0
+"MBG.DE","Mercedes-Benz","Auto","Germania","Auto tedesche",-1,5,0.726758857373574,0
+"AD.AS","Ahold Delhaize","Supermercati","Paesi Bassi","",0,6,0.646007873220955,0
+"ADYEN.AS","Adyen","Industria","Paesi Bassi","",-1,5,0.635914000201877,0
+"ADS.DE","adidas","Beni di consumo","Germania","",0,7,0.58544463510649,0
+"WKL.AS","Wolters Kluwer","Media","Paesi Bassi","Software",0,7,0.474412031896639,0
+"BMW.DE","BMW","Auto","Germania","Auto tedesche",-2,,0.464318158877561,0
+"VOW3.DE","Volkswagen (priv.)","Auto","Germania","Auto tedesche",-1,,0.35328555566771,0

@@ -1,0 +1,5 @@
+"test","statistica","p_value","lettura"
+"Jarque-Bera (normalità)",55.33,9.68e-13,"asimmetria -0.35, curtosi 4.1: code più spesse della normale"
+"Ljung-Box, scarto (10 ritardi)",8.84,0.547,"nessuna autocorrelazione rilevante"
+"Ljung-Box, scarto al quadrato (10 ritardi)",1.08,1,"volatilità senza memoria"
+"Kupiec, VaR storico 95% su 250 sedute",0,0.952,"26 superamenti su 514 giorni (5.1%, atteso 5%)"

@@ -1,0 +1,13 @@
+"misura","valore"
+"Settimane",616
+"R² corretto medio: settore",0.2632
+"R² corretto medio: paese",0.0657
+"R² corretto medio: settore e paese insieme",0.3119
+"Quota lasciata alla singola società",0.6881
+"Settimane con il settore significativo (5%)",0.539
+"Settimane con il paese significativo (5%)",0.2078
+"Settimane con il paese significativo dato il settore",0.138
+"Permutazione del settore: R² medio con etichette a caso (massimo su 500)",0.1023
+"p di permutazione, settore",0.002
+"Permutazione del paese: R² medio con etichette a caso (massimo su 500)",0.0683
+"p di permutazione, paese",0.004
